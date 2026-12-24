@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Практический урок робототехники: Arduino Uno, Motor Shield v1 L293D, два двигателя, AFMotor и итоговый тест.">
+<title>Моторы в движении · практикум Arduino</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="quiz.css">
+<script defer src="quiz.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к уроку</a>
+<header class="top">
+<nav class="wrap bar" aria-label="Разделы урока">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true">⌁</span> Лаборатория <strong>Arduino</strong></a>
+<div class="links"><a href="#wiring">Схема</a><a href="#sketches">Скетчи</a><a href="#practice">Практика</a><a class="nav-test" href="#test">Тест</a></div>
+</nav>
+</header>
+<main id="content">
+<section class="hero" id="top">
+<div class="wrap hero-grid">
+<div>
+<p class="eyebrow"><span></span> ПРАКТИКУМ · РОБОТОТЕХНИКА</p>
+<h1>Моторы<br><em>в движении.</em></h1>
+<p class="hero-lead">Подключи Motor Shield v1 на L293D к Arduino Uno. Проверь один двигатель, затем запусти M1 и M3 вместе на короткое время.</p>
+<div class="hero-links"><a class="button primary" href="#wiring">Начать со схемы <span aria-hidden="true">↓</span></a><a class="button secondary" href="#test">Перейти к тесту</a></div>
+<p class="chips"><span>Arduino Uno R3</span><span>AFMotor</span><span>45–55 минут</span></p>
+</div>
+<aside class="hero-card" aria-label="Смысл урока">
+<div class="board-top"><span class="signal" aria-hidden="true"></span><span>СТЕНД 01</span><span>UNO / L293D</span></div>
+<div class="mini-board" aria-hidden="true"><div class="terminal">M1</div><div class="chip"><i></i><b>L293D</b><i></i></div><div class="terminal">M3</div></div>
+<div class="meters"><div><small>ПРОБНЫЙ ШИМ</small><strong>38<span> / 255</span></strong></div><div><small>ИМПУЛЬС</small><strong>500<span> мс</span></strong></div></div>
+<p>Контроллер даёт команду. Драйвер подаёт питание на двигатели.</p>
+</aside>
+</div>
+</section>
+<div class="wrap content">
+<section class="practice-strip" aria-label="План урока">
+<div><span>01</span><strong>Подключение</strong><small>Собери стенд без питания</small></div>
+<div><span>02</span><strong>Программа</strong><small>От одного мотора к двум</small></div>
+<div><span>03</span><strong>Проверка</strong><small>Наблюдения, тест, сертификат</small></div>
+</section>
+<section class="section" id="wiring">
+<p class="eyebrow"><span></span> 01 / ПОДКЛЮЧЕНИЕ</p><h2>Сначала собери схему</h2>
+<p class="intro">Нужны Arduino Uno R3, <strong>Motor Shield v1, совместимый с AFMotor</strong>, два коллекторных DC-мотора, USB-кабель и отдельный подходящий источник питания моторов. Для первой пробы лучше закрепить моторы или приподнять колёса.</p>
+<div class="notice warning"><strong>Определи версию шилда.</strong> Здесь плата формата v1 с двумя L293D и клеммами M1–M4. У Motor Shield v2 другая библиотека; один чип L293D на макетной плате тоже не повторяет схему шилда. На клоне сверяй подписи на плате и документацию.</div>
+<figure class="wiring">
+<svg viewBox="0 0 720 410" role="img" aria-labelledby="scheme-title scheme-desc">
+<title id="scheme-title">Два DC-мотора и раздельное питание шилда L293D v1</title>
+<desc id="scheme-desc">Кабель от ПК подключён к USB Arduino Uno, сверху установлен шилд. Два провода левого мотора подключены в M1, правого — в M3. Плюс внешнего DC-источника подключен в + EXT_PWR, минус к GND. Перемычка питания снята.</desc>
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#203641" stroke-width="1"/></pattern></defs>
+<rect width="720" height="410" rx="18" fill="#101d26"/><rect width="720" height="410" rx="18" fill="url(#grid)"/>
+<rect x="204" y="52" width="310" height="236" rx="23" fill="#142e3b" stroke="#75dfd0" stroke-width="2"/>
+<rect x="233" y="64" width="252" height="145" rx="16" fill="#1b4147" stroke="#75dfd0" stroke-width="2"/>
+<g fill="#eaf7f7" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="700">
+<text x="359" y="91" font-size="18">Motor Shield v1</text><text x="359" y="112" font-size="14">L293D · установлен сверху</text>
+<text x="359" y="254" font-size="21">Arduino Uno R3</text>
+</g>
+<rect x="230" y="133" width="55" height="35" rx="7" fill="#efb351"/><rect x="434" y="133" width="55" height="35" rx="7" fill="#efb351"/>
+<g fill="#182225" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="900" font-size="16"><text x="258" y="156">M1</text><text x="462" y="156">M3</text></g>
+<rect x="25" y="111" width="105" height="78" rx="15" fill="#1b3847" stroke="#efb351" stroke-width="2"/><rect x="587" y="111" width="105" height="78" rx="15" fill="#1b3847" stroke="#efb351" stroke-width="2"/>
+<g fill="#fff3d4" font-family="system-ui,sans-serif" text-anchor="middle" font-size="16" font-weight="700"><text x="77" y="144">Двигатель</text><text x="77" y="165">левый</text><text x="639" y="144">Двигатель</text><text x="639" y="165">правый</text></g>
+<g fill="none" stroke="#efb351" stroke-width="3"><path d="M130 142H230M130 159H230M489 142H587M489 159H587"/></g>
+<rect x="25" y="230" width="105" height="46" rx="9" fill="#1b3847" stroke="#8eadff" stroke-width="2"/>
+<path d="M130 253H204" stroke="#8eadff" stroke-width="3"/>
+<g fill="#eaf7f7" font-family="system-ui,sans-serif" text-anchor="middle" font-size="15" font-weight="700"><text x="77" y="259">ПК → USB</text><text x="371" y="183">EXT_PWR  + / GND</text></g>
+<path d="M342 188V321H299V344" fill="none" stroke="#ff8f85" stroke-width="3"/><path d="M419 188V321H459V344" fill="none" stroke="#b7c8e4" stroke-width="3"/>
+<rect x="242" y="344" width="273" height="49" rx="10" fill="#1b3847" stroke="#adbfda" stroke-width="2"/>
+<g fill="#eaf7f7" font-family="system-ui,sans-serif" text-anchor="middle" font-size="14" font-weight="700"><text x="378" y="374">+  Подходящий DC-источник  −</text><text x="592" y="242">Перемычка</text><text x="592" y="260" fill="#efb351">СНЯТА</text></g>
+<path d="M515 229H553" stroke="#efb351" stroke-width="2" stroke-dasharray="4 5"/>
+</svg>
+<figcaption>Схема показывает связи, а не физическое расположение клемм на конкретной плате. Подписывай моторы по портам: M1 и M3.</figcaption>
+</figure>
+<div class="card-grid">
+<article class="card"><span class="num">1</span><h3>Выключи питание</h3><p>Отключи USB и внешний источник. Установи шилд на Uno без смещения контактов. Проверь, что провода не замыкают соседние клеммы.</p></article>
+<article class="card"><span class="num">2</span><h3>Посади моторы на M1 и M3</h3><p>Каждый мотор подключается двумя проводами к одной паре винтовых клемм. Подключать мотор к GPIO или 5V Arduino нельзя.</p></article>
+<article class="card"><span class="num">3</span><h3>Раздели питание</h3><p>Сними перемычку питания шилда. Uno получает питание по USB, силовая часть — от подходящего DC-источника на EXT_PWR (+ и GND). Проверь полярность.</p></article>
+<article class="card"><span class="num">4</span><h3>Проверь ток и напряжение</h3><p>Сверь напряжение мотора и драйвера, а также ток мотора при заклинивании с допустимым током на канал. Для L293D 600 мА на канал — номинальный предел микросхемы, не цель для учебного стенда; температура и плата тоже ограничивают ток.</p></article>
+</div>
+<div class="notice"><strong>Перед запуском:</strong> колёса в воздухе, клеммы затянуты, провода не касаются механики. Если мотор гудит, греется, не вращается или Uno перезагружается, отключи питание моторов и проверь схему. Не держи вал рукой и не оставляй мотор под током при заклинивании.</div>
+</section>
+<section class="section" id="sketches">
+<p class="eyebrow"><span></span> 02 / ПРОГРАММА</p><h2>От M1 к паре M1 + M3</h2>
+<ol class="steps">
+<li>Скачай ZIP библиотеки из <a href="https://github.com/adafruit/Adafruit-Motor-Shield-library" target="_blank" rel="noopener noreferrer">официального репозитория Adafruit</a>: <strong>Code → Download ZIP</strong>.</li>
+<li>В Arduino IDE: <strong>Скетч → Подключить библиотеку → Добавить .ZIP библиотеку</strong>. Проверь, что в коде написано <code>#include &lt;AFMotor.h&gt;</code>, а не <code>Adafruit_MotorShield.h</code>.</li>
+<li>Выбери <strong>Arduino Uno</strong>, подключи USB и выбери порт платы. Открой скачанный <code>.ino</code>, сначала нажми «Проверить», затем загрузи код с отключённым внешним питанием моторов.</li>
+<li>Когда загрузка завершится, включи питание моторов и нажми <strong>RESET</strong>: проба начинается через 2 секунды, длится 500 мс и останавливается.</li>
+</ol>
+<div class="sketch-grid">
+<article class="code-card"><div class="code-head"><div><small>ПРОБА A</small><h3>Один мотор: M1</h3></div><a class="download" href="sketches/M1_Test/M1_Test.ino" download="M1_Test.ino" data-download-source="src-one">Скачать .ino</a></div><pre><code id="src-one">#include &lt;AFMotor.h&gt;
+
+AF_DCMotor motor1(1);
+const uint8_t PWM_TEST = 38;
+const unsigned long TEST_MS = 500;
+
+void setup() {
+  motor1.setSpeed(0);
+  motor1.run(RELEASE);
+  delay(2000);
+
+  motor1.run(FORWARD);
+  motor1.setSpeed(PWM_TEST);
+  delay(TEST_MS);
+
+  motor1.setSpeed(0);
+  motor1.run(RELEASE);
+}
+
+void loop() {
+  // Runs again only after reset or power cycle.
+}</code></pre><button type="button" class="copy" data-copy="src-one">Копировать код</button></article>
+<article class="code-card"><div class="code-head"><div><small>ПРОБА B · СКЕТЧ ИЗ ПРЕДЫДУЩЕЙ ПРАКТИКИ</small><h3>Два мотора: M1 и M3</h3></div><a class="download" href="sketches/M1_M3_Together/M1_M3_Together.ino" download="M1_M3_Together.ino" data-download-source="src-both">Скачать .ino</a></div><pre><code id="src-both">#include &lt;AFMotor.h&gt;
+
+AF_DCMotor motor1(1);
+AF_DCMotor motor3(3);
+
+const uint8_t PWM_TEST = 38;
+const unsigned long TEST_MS = 500;
+
+void stopBoth() {
+  motor1.setSpeed(0);
+  motor3.setSpeed(0);
+  motor1.run(RELEASE);
+  motor3.run(RELEASE);
+}
+
+void setup() {
+  stopBoth();
+  delay(2000);
+
+  motor1.run(FORWARD);
+  motor3.run(FORWARD);
+  motor1.setSpeed(PWM_TEST);
+  motor3.setSpeed(PWM_TEST);
+  delay(TEST_MS);
+
+  stopBoth();
+}
+
+void loop() {
+  // Runs again only after reset or power cycle.
+}</code></pre><button type="button" class="copy" data-copy="src-both">Копировать код</button></article>
+</div>
+<dl class="glossary">
+<div><dt><code>AF_DCMotor motor3(3)</code></dt><dd>Число 3 назначает клеммы M3, это не вывод D3. Для M1 число 1.</dd></div>
+<div><dt><code>setSpeed(38)</code></dt><dd>Уставка ШИМ около 15% от шкалы 0–255. Это не гарантия 15% оборотов: на малом значении мотор может не тронуться.</dd></div>
+<div><dt><code>run(FORWARD)</code> / <code>BACKWARD</code></dt><dd>Задают направление. При зеркальном монтаже одинаковая команда может крутить колёса в разные стороны относительно движения. После остановки и отключения питания можно поменять местами провода одного мотора либо изменить его направление в коде.</dd></div>
+<div><dt><code>run(RELEASE)</code></dt><dd>Снимает управление: мотор останавливается по инерции, не удерживается. Не рассчитывай на мгновенное торможение.</dd></div>
+<div><dt>Пара движется вместе</dt><dd>Между командами двум моторам нет <code>delay()</code>: драйвер продолжает управлять M1, когда код настраивает M3. Задержка 500 мс начинается после запуска обоих.</dd></div>
+<div><dt><code>setup()</code> и <code>loop()</code></dt><dd>Здесь <code>setup()</code> выполняет пробу один раз при включении или сбросе, а пустая <code>loop()</code> ничего не повторяет.</dd></div>
+</dl>
+</section>
+<section class="section" id="practice">
+<p class="eyebrow"><span></span> 03 / ПРАКТИКА</p><h2>Докажи, что схема работает</h2>
+<p class="intro">Работай по шагам и сравни результат с ожиданием. Если своего стенда нет, отметь, что проверена только компиляция; поведение мотора не придумывай.</p>
+<div class="practice-layout">
+<div class="card">
+<h3>Задание</h3>
+<ol class="steps"><li>Проверь один мотор на M1 и запиши, тронулся ли он на ШИМ 38.</li><li>Проверь пару M1 + M3. Сравни направления колёс и отметь, остановились ли оба.</li><li>Если моторы не стартуют на ШИМ 38, отключи питание, проверь клеммы и номиналы. Затем под присмотром педагога попробуй ШИМ 60, не меняя длительность.</li><li>Сдай схему с подписанными M1/M3, файл скетча и таблицу наблюдений.</li></ol>
+</div>
+<div class="card">
+<h3>Если что-то не так</h3>
+<details><summary>IDE не находит AFMotor.h</summary><p>Проверь, что установлена библиотека для v1. Перезапусти IDE и снова выполни «Проверить».</p></details>
+<details><summary>Uno работает, моторы молчат</summary><p>Проверь внешний источник, полярность EXT_PWR, нужные клеммы и код. Проверь каждый мотор отдельно по очереди, меняя проводку только при отключённом питании.</p></details>
+<details><summary>Запускается только один мотор</summary><p>По очереди проверь моторы на одном исправном выходе, затем подними колёса и сравни реакцию M1 и M3. Если оба по отдельности работают, проверь способность источника питать два мотора одновременно.</p></details>
+<details><summary>Плата перезагружается</summary><p>Останови пробу и проверь раздельное питание, отсутствие перемычки, контакты, ток источника и моторов. Не увеличивай напряжение наугад.</p></details>
+</div>
+</div>
+<div class="table-wrap"><table><caption>Шаблон наблюдений</caption><thead><tr><th scope="col">Что проверил</th><th scope="col">Ожидаемый результат</th><th scope="col">Что было на самом деле</th></tr></thead><tbody><tr><th scope="row">M1</th><td>Пуск после паузы, затем остановка</td><td>Заполни после проверки</td></tr><tr><th scope="row">M1 и M3</th><td>Оба крутятся около 0,5 с и останавливаются</td><td>Заполни после проверки</td></tr><tr><th scope="row">ШИМ 38 → 60 (если нужно)</th><td>Сравниваем, тронулся ли мотор</td><td>Заполни после проверки</td></tr></tbody></table></div>
+</section>
+<section class="section lesson-video" id="video">
+<p class="eyebrow"><span></span> ДОПОЛНЕНИЕ / ВИДЕО</p>
+<h2>Подключение вживую</h2>
+<p class="intro">Ролик «Motor Shield L293D подключение к Arduino» (4:18) показывает работу с моторами и AFMotor. Здесь это обзор: для M1 и M3 ориентируйся на схему урока. Плеер Rutube подключается только по кнопке; для просмотра нужен интернет.</p>
+<div class="card"><button class="button video-button" id="load-video" type="button">Загрузить плеер Rutube</button> <a href="https://rutube.ru/video/cc758913c6b956751ffdceb4f4a1dbb0/" target="_blank" rel="noopener noreferrer">Открыть ролик на Rutube</a><div id="video-player"></div></div>
+</section>
+<section class="section test" id="test">
+<p class="eyebrow"><span></span> ФИНАЛ / САМОПРОВЕРКА</p><h2>Итоговый тест</h2>
+<p class="intro">Проверь понимание схемы и программы. После успешного результата введи имя для учебного сертификата. Имя не отправляется на сервер.</p>
+<div id="motor-quiz" data-motor-quiz aria-label="Итоговый тест"></div>
+<noscript><p>Для интерактивного теста и сертификата включи JavaScript. Остальной урок доступен без него.</p></noscript>
+</section>
+<section class="section sources" id="sources"><p class="eyebrow"><span></span> ДОКУМЕНТАЦИЯ</p><h2>Официальные источники</h2><ul>
+<li><a href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener noreferrer">Arduino Uno Rev3 — характеристики платы</a></li>
+<li><a href="https://learn.adafruit.com/adafruit-motor-shield/power-requirements" target="_blank" rel="noopener noreferrer">Adafruit — питание и перемычка шилда v1</a></li>
+<li><a href="https://learn.adafruit.com/adafruit-motor-shield/af-dcmotor-class" target="_blank" rel="noopener noreferrer">Adafruit — команды AF_DCMotor</a></li>
+<li><a href="https://github.com/adafruit/Adafruit-Motor-Shield-library" target="_blank" rel="noopener noreferrer">Adafruit — исходный код библиотеки AFMotor</a> (для v1, репозиторий архивный)</li>
+<li><a href="https://www.ti.com/lit/ds/symlink/l293d.pdf" target="_blank" rel="noopener noreferrer">Texas Instruments — даташит L293D</a></li>
+</ul></section>
+</div>
+</main>
+<footer><div class="wrap foot"><span>Лаборатория Arduino · учебный практикум</span><button type="button" id="print-lesson">Распечатать урок</button></div></footer>
+</body>
+</html>
