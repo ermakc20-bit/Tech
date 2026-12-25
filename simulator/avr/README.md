@@ -1,0 +1,5 @@
+# Optional AVR build
+The browser AVR panel and adapter are AGPL-3.0-or-later; see LICENSE.txt.
+The compiler worker, toolchain JS and pack decoder are from [Shubin123/arduino-web](https://github.com/Shubin123/arduino-web/tree/3796156785a387d700895716a0f2b21793454f7e), AGPL-3.0-or-later. The worker's pack import path and asset integrity checks were adapted. The complete JS source used in this component is provided alongside this notice.
+AFMotor files are from [Adafruit Motor Shield v1 library](https://github.com/adafruit/Adafruit-Motor-Shield-library/tree/d81504057474e940de7f0a0934f19c626846a154), public-domain notice retained.
+The compiler and Arduino core binaries are not shipped here. The browser fetches toolchain binaries from jsDelivr and Arduino AVR core packs from the Arduino Web deployment, with pinned SHA-256 integrity values. See THIRD_PARTY_NOTICES.md for upstream components and source links. The sketch is compiled inside a browser worker. No sketch is transmitted to those hosts. No Arduino upload is performed.

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Учебный тренажёр Arduino Uno для движения двухколёсного робота: AFMotor, L293D, M1 и M3.">
+<title>Arduino Lab · Тренажёр движения</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="compiler.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#sketch">К редактору кода</a>
+<header><div class="top wrap"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="8" fill="#6ef4ca"/><path d="m9 11 5 5-5 5m8 0h6" fill="none" stroke="#13242d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Arduino <strong>Lab</strong></div><div class="top-right"><span class="online">● Локальный режим</span><a href="https://ermakc20-bit.github.io/Tech/">Урок по шилду</a><a href="#challenge">Задание ↓</a></div></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title"><p class="eyebrow">Практическая робототехника &nbsp;/&nbsp; 02</p><h1 id="title">Тренажёр <em>движения.</em></h1><p>Напиши скетч, проверь его и посмотри, куда поедет робот с двумя DC-моторами.</p><div class="badges"><span>Arduino Uno R3</span><span>Motor Shield v1 · L293D</span><span>AFMotor</span></div></section>
+<div class="workbench">
+<section class="panel editor-panel" aria-labelledby="editor-heading">
+<div class="panel-head"><div class="area"><b>01</b><div><h2 id="editor-heading">Редактор скетча</h2><p id="file-name">motor_lab.ino</p></div></div><button id="export" type="button" class="button subtle" title="Скачать текущий код как файл Arduino">↓ .ino</button></div>
+<div class="edit-actions"><label for="examples">Примеры</label><select id="examples"><option value="">Выбери скетч</option><option value="starter">M1 + M3: пробный пуск</option><option value="reverse">Вперёд, затем назад</option><option value="arc">Поворот по дуге</option><option value="square">Квадрат с поворотами</option></select><button id="load-example" class="button subtle" type="button">Загрузить</button></div>
+<div class="editor-box"><div id="gutter" class="gutter" aria-hidden="true"></div><label class="sr" for="sketch">Код скетча Arduino</label><textarea id="sketch" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-hint"></textarea></div>
+<div class="editor-controls"><button id="verify" type="button" class="button checking">✓ Проверить</button><button id="start" type="button" class="button primary">▶ Запустить</button><p id="editor-hint">Проверяется учебное подмножество Arduino C++.</p></div>
+<div class="console" id="diagnostics" aria-live="polite" aria-atomic="true"><span class="console-label">Консоль</span><p id="diagnostic-text">Готов к проверке.</p><button id="to-error" class="inline" hidden type="button">Перейти к строке</button></div>
+</section>
+<section class="panel sim-panel" aria-labelledby="sim-heading">
+<div class="panel-head"><div class="area"><b>02</b><div><h2 id="sim-heading">Полигон</h2><p>Вид сверху · условные единицы</p></div></div><span class="mode" id="mode" role="status">Ожидание</span></div>
+<div class="board"><svg id="field" role="img" aria-labelledby="field-title field-desc" width="720" height="440" viewBox="0 0 720 440">
+<title id="field-title">Траектория двухколёсного робота</title><desc id="field-desc">Синий мотор M1 слева, оранжевый M3 справа. Нос робота обозначен стрелкой, зелёная линия показывает путь.</desc>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#253d4c" stroke-width="1"/></pattern><pattern id="grid-major" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="url(#grid)"/><path d="M120 0H0V120" fill="none" stroke="#365263" stroke-width="1.15"/></pattern></defs>
+<rect id="grid-bg" x="0" y="0" width="720" height="440" fill="url(#grid-major)"/>
+<g aria-hidden="true"><path d="M360 0V440M0 285H720" stroke="#5b7687" stroke-width="1" stroke-dasharray="4 7" opacity=".55"/>
+<circle cx="360" cy="285" r="13" fill="#22364a" stroke="#b3c5ca" stroke-dasharray="2 4"/><text x="378" y="304" font-size="12" fill="#acbec7" font-family="system-ui,sans-serif">старт</text>
+<polyline id="trace" points="360,285" fill="none" stroke="#64f0af" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="robot" transform="translate(360 285)">
+<rect x="-32" y="-35" width="64" height="70" rx="15" fill="#081722" opacity=".55" transform="translate(0 5)"/>
+<rect id="wheel-left" x="-35" y="-18" width="14" height="36" rx="4" fill="#4a8cc5" stroke="#83c2ff" stroke-width="1.4"/>
+<rect id="wheel-right" x="21" y="-18" width="14" height="36" rx="4" fill="#ae7041" stroke="#ffc28e" stroke-width="1.4"/>
+<path d="M-31-12h6m-6 7h6m-6 7h6m-6 7h6m50-21h6m-6 7h6m-6 7h6m-6 7h6" stroke="#102735" stroke-width="2" stroke-linecap="round"/>
+<rect x="-22" y="-34" width="44" height="68" rx="13" fill="#e1e9e9" stroke="#233f50" stroke-width="3"/>
+<rect x="-14" y="-9" width="28" height="27" rx="5" fill="#137970"/>
+<path d="M-9-2h18m-18 6h12m-12 6h18" stroke="#75e8cc" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M-7-17 0-27l7 10Z" fill="#41596b"/>
+<circle cx="0" cy="27" r="3" fill="#667d90"/>
+</g></g></svg><span class="board-key"><i></i> Траектория</span></div>
+<div class="telemetry"><div><span>Левое колесо · M1</span><output id="m1">0</output><small id="m1-dir">стоп</small></div><div><span>Правое колесо · M3</span><output id="m3">0</output><small id="m3-dir">стоп</small></div><div><span>Время</span><output id="time">0.00</output><small id="time-total">сек.</small></div></div>
+<div class="sim-controls"><button id="pause" class="button subtle" type="button" disabled>Ⅱ Пауза</button><button id="reset" class="button subtle" type="button">↺ Сбросить полигон</button><label for="speed">Темп<select id="speed"><option value="0.5">×0,5</option><option value="1" selected>×1</option><option value="2">×2</option></select></label></div>
+</section></div>
+<section class="lesson" id="challenge"><div><p class="eyebrow">Проверь себя</p><h2>Поворот без остановки</h2><p>Открой пример «Поворот по дуге». Сначала запусти его без изменений, затем сделай дугу ещё круче, изменив ШИМ <strong>только правого мотора M3</strong>. Оба мотора должны вращаться вперёд. Объясни, почему изменилась траектория.</p></div><details><summary>Подсказка и правила модели</summary><ul><li>M1 — левое колесо, M3 — правое. Одинаковый знак и ШИМ дают прямую. Разные ШИМ дают дугу. Разные знаки могут развернуть робота.</li><li><code>FORWARD</code> — положительный ШИМ, <code>BACKWARD</code> — отрицательный, <code>RELEASE</code> — остановка модели. На реальном моторе <code>RELEASE</code> не держит вал.</li><li>Модель идеальная: нет инерции, проскальзывания и порога трогания. Реальные обороты моторов могут отличаться.</li></ul></details></section>
+<section class="lesson avr-panel" id="avr-panel" aria-labelledby="avr-heading">
+<div><p class="eyebrow">Дополнительная проверка</p><h2 id="avr-heading">Сборка для Arduino Uno</h2>
+<p>AVR-GCC компилирует тот же скетч с AFMotor. Нужен интернет для загрузки инструментов при первом запуске. Сам код остаётся в браузере.</p>
+<p><a href="avr/README.md">Исходники и лицензии компилятора</a></p></div>
+<div class="avr-result"><button type="button" class="button subtle">Собрать для Uno</button>
+<output aria-live="polite">Сборка AVR не нужна, чтобы запустить учебную симуляцию.</output>
+<pre hidden></pre></div></section>
+<script defer src="avr/check.js"></script>
+<p class="notice"><strong>Это симулятор, не Arduino IDE и не прошивальщик.</strong> Работает только поддерживаемый учебный синтаксис: <code>AF_DCMotor</code>, <code>setSpeed()</code>, <code>run()</code>, <code>delay()</code>, простые переменные и циклы из примеров. Запуск ограничен по времени. Сохранённый <code>.ino</code> можно открыть и проверить в настоящей Arduino IDE с библиотекой AFMotor для Motor Shield v1. Порты и файлы устройства не используются.</p>
+<noscript><p class="notice">Для редактора и симуляции включите JavaScript в браузере.</p></noscript>
+</main><footer><div class="wrap foot"><span>Arduino Lab · учебная лаборатория</span><span>Симуляция без аккаунта и сети</span></div></footer>
+</body></html>
